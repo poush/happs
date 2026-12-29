@@ -1,0 +1,21 @@
+name: IPv4 relay
+version: "1.0.0"
+slug: ipv4_relay
+description: >-
+  Passes IPv4 visitors of chosen HTTPS sites on to a server on your tailnet,
+  without decrypting them.
+arch:
+  - amd64
+  - aarch64
+# The host's network, to reach the tailnet and see visitors' real addresses.
+host_network: true
+init: false
+startup: services
+boot: auto
+options:
+  server_ip: ""
+  hostnames: []
+schema:
+  server_ip: match(^100\.\d+\.\d+\.\d+$)
+  hostnames:
+    - match(^[a-z0-9.-]+$)

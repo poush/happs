@@ -1,0 +1,4 @@
+FROM alpine:3.22
+RUN apk add --no-cache haproxy jq
+COPY run.sh /run.sh
+CMD ["sh", "/run.sh"]
